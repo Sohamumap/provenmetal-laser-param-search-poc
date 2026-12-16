@@ -9,4 +9,5 @@ best = max(log, key=lambda r: r["density"])
 first = max(log[:5], key=lambda r: r["density"])
 print(f"\nBest of first batch: {first['density']}%")
 print(f"Best after {len(log)} builds: {best['density']}% at {best['params']} (E={best['E']} J/mm3)")
-print("Every proposed build stayed inside the machine's safe window: True")
+from search import feasible
+print("Every proposed build stayed inside the machine's safe window:", all(feasible(r["params"]) for r in log))
